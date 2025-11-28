@@ -3,6 +3,10 @@ import Mensagens from './mensagens';
 import Multiplicacao from './multiplicacao';
 import Soma from './soma';
 import Subtracao from './subtracao';
+import Dividir from './divisao';
+import Potenciacao from './potenciacao';
+import Radiciacao from './radiciacao';
+import Bhaskara from './bhaskara';
 
 let mensagens = new Mensagens()
 
@@ -14,13 +18,35 @@ let iniciar = () => {
 
   leitor.question(`Quais são seus números e a operação desejada?\n`, (valor) => {
     let instrucoes = valor.split(' ')
+    console.log(`Estas foram suas instruções: ${instrucoes}\n`)
+
+    let operacao = instrucoes[instrucoes.length - 1]
+
+    if (operacao === 'Bhaskara') {
+      if (instrucoes.length < 4) {
+        console.log("Uso correto: a b c Bhaskara\n")
+      } else {
+        const a = Number(instrucoes[0])
+        const b = Number(instrucoes[1])
+        const c = Number(instrucoes[2])
+
+        const bh = new Bhaskara()
+        const resultado = bh.calcular(a, b, c)
+
+        if (resultado.length === 0)
+          console.log("A equação não possui raízes reais.\n")
+        else
+          console.log(`As raízes são: x1 = ${resultado[0]}, x2 = ${resultado[1]}\n`)
+      }
+
+      leitor.close()
+      mensagens.comoUsar()
+      iniciar()
+      return
+    }
+
     let numero1 = Number(instrucoes[0])
     let numero2 = Number(instrucoes[1])
-    let operacao = instrucoes[2]
-    if(instrucoes.length == 1){
-      operacao = instrucoes[0]
-    }
-    console.log(`Estas foram suas instruções: ${instrucoes}\n`)
 
     switch (operacao) {
       case 'Somar':
@@ -35,6 +61,18 @@ let iniciar = () => {
         calculo = new Multiplicacao()
         console.log(`O resultado da operação é: ${calculo.calcular(numero1, numero2)}\n`)
         break;
+      case 'Dividir':
+        calculo = new Dividir()
+        console.log(`O resultado da operação é ${calculo.calcular(numero1, numero2)}\n`)
+        break
+      case 'Potenciação':
+        calculo = new Potenciacao()
+        console.log(`O resultado da operação é ${calculo.calcular(numero1, numero2)}\n`)
+        break
+      case 'Radiciação':
+        calculo = new Radiciacao()
+        console.log(`O resultado da operação é ${calculo.calcular(numero1, numero2)}\n`)
+        break
       case 'Sair':
         console.log(`Até uma próxima, falou...`)
         break;
